@@ -1,0 +1,31 @@
+package ShipraSetu.Project.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import ShipraSetu.Project.Entity.Role;
+import ShipraSetu.Project.Entity.User;
+import ShipraSetu.Project.Repository.UserRepository;
+
+@Service
+public class UserService {
+
+    @Autowired
+    UserRepository userRepository;
+    @Autowired
+    PasswordEncoder passwordEncoder;
+
+    public void createUser(String name, String email, String password, String role) {
+        User user = new User();
+        user.setName(name);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        if(role.equals("USER")){
+            user.setRole(Role.USER);
+        }
+        else{
+            user.setRole(Role.OWNER);
+        }
+        userRepository.save(user);
+    }
+}

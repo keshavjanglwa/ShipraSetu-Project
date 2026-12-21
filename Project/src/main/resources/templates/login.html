@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+<div class="card"><h2>Login</h2>
+<p th:if="${param.error}">Wrong email or password</p>
+<form th:action="@{/login}" method="post">
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <button>Login</button>
+</form>
+</div>
+</main>
+</body>
+</html>
