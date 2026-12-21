@@ -14,7 +14,7 @@ public class SecurityConfig implements WebMvcConfigurer {
     PasswordEncoder encoder() {
         return new BCryptPasswordEncoder();
     }
-
+ 
     @Bean
     SecurityFilterChain filter(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(a -> a
@@ -22,7 +22,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/owner/**").hasRole("OWNER")
                 .requestMatchers("/duty/**").hasRole("VOLUNTEER")
-                .requestMatchers("/user/**").hasRole("USER")
+                .requestMatchers("/lost" , "/lost/add").hasRole("USER")
                 .anyRequest().authenticated())
             .formLogin(f -> f.loginPage("/login")
             .usernameParameter("email")

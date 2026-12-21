@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+<h2>Lost &amp; Found</h2>
+<div class="card" sec:authorize="hasRole('OWNER') || hasRole('VOLUNTEER') || hasRole('USER')">
+  <h3>Report lost person / item</h3>
+<form th:action="@{/lost/add}" method="post" enctype="multipart/form-data">
+  <select name="type"><option>Person</option><option>Item</option></select>
+  <input name="title" placeholder="Name of person / item" required>
+  <input type="number" name="age" placeholder="Age (person)" min="0">
+  <input name="location" placeholder="Last seen location" required>
+  <input name="contact" placeholder="Contact number" required>
+  <textarea name="description" placeholder="Description" maxlength="1000" required></textarea>
+  <!-- <input type="file" name="image" accept=".jpg,.jpeg,.png"> -->
+  <button>Report</button>
+</form></div>
+<div class="card" th:each="i : ${items}">
+  <!-- <img th:if="${i.photo}" th:src="@{/uploads/{f}(f=${i.photo})}" alt="photo"> -->
+  <b th:text="|${i.type}: ${i.title} - ${i.status}|"></b>
+  <span th:if="${i.age != null}" th:text="|, age ${i.age}|"></span>
+  <p th:text="|${i.description} · Last seen: ${i.location} · Contact: ${i.contact}|"></p>
+  <form sec:authorize="hasAnyRole('ADMIN','VOLUNTEER')" th:action="@{/lost/{id}/status(id=${i.id})}" method="post">
+    <button name="status" value="FOUND">Found</button><button name="status" value="NOT FOUND">Not found</button>
+  </form>
+</div>
+</main></body></html>
