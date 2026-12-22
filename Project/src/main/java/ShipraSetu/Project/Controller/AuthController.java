@@ -26,7 +26,6 @@ public class AuthController {
     @PostMapping("/register")
     public String register(@RequestParam String name, @RequestParam String email, @RequestParam String password,
                            @RequestParam String role, RedirectAttributes ra) {
-        if (!role.equals("OWNER")) role = "USER";
         userService.createUser(name, email, password, role);
         ra.addFlashAttribute("msg", "Registered! Please login.");
         return "redirect:/login";

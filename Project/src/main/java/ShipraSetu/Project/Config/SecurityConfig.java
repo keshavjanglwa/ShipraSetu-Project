@@ -21,7 +21,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                 .requestMatchers("/login", "/register").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/owner/**").hasRole("OWNER")
-                .requestMatchers("/duty/**").hasRole("VOLUNTEER")
+                .requestMatchers("/duty/**" ,"/ghats" , "/ghats/add").hasRole("VOLUNTEER")
                 .requestMatchers("/lost" , "/lost/add").hasRole("USER")
                 .anyRequest().authenticated())
             .formLogin(f -> f.loginPage("/login")
@@ -33,5 +33,5 @@ public class SecurityConfig implements WebMvcConfigurer {
         return http.build();
     }
 }
-
+ 
 

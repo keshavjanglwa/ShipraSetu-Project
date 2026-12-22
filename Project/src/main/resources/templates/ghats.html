@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+
+<h2>Live ghat crowd</h2>
+
+<div class="card">
+  <form sec:authorize="hasAnyRole('ADMIN','VOLUNTEER')" th:action="@{/ghats}" method="post">
+    <input type="text" name="name" placeholder="Ghat name" required>
+    <select name="level" required>
+      <option value="">Select crowd level</option>
+      <option value="LOW">Low</option>
+      <option value="MEDIUM">Medium</option>
+      <option value="HIGH">High</option>
+    </select>
+    <button type="submit">Add Ghat</button>
+  </form>
+</div>
+<p class="msg" th:if="${best != null}" th:text="|Suggested ghat: ${best.name} (${best.level} crowd)|"></p>
+<div class="card" th:each="g : ${ghats}">
+  <b th:text="${g.name}"></b>: <b th:class="${g.level}" th:text="${g.level}"></b>
+  <form sec:authorize="hasAnyRole('ADMIN','VOLUNTEER')" th:action="@{/ghats/{id}/level(id=${g.id})}" method="post">
+    <button name="level" value="LOW">Low</button><button name="level" value="MEDIUM">Medium</button><button name="level" value="HIGH">High</button>
+  </form>
+</div>
+</main></body></html>
+   

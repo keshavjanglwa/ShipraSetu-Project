@@ -20,10 +20,14 @@ public class UserService {
         user.setName(name);
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
+        
         if(role.equals("USER")){
             user.setRole(Role.USER);
         }
-        else{
+        else if (role.equals("VOLUNTEER")){
+            user.setRole(Role.VOLUNTEER);
+        
+        }else if(role.equals("OWNER")){
             user.setRole(Role.OWNER);
         }
         userRepository.save(user);
