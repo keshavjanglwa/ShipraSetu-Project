@@ -1,6 +1,7 @@
 package ShipraSetu.Project.Config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,17 +18,18 @@ public class SecurityConfig implements WebMvcConfigurer {
  
     @Bean
     SecurityFilterChain filter(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(a -> a
+        http.csrf(csrf -> csrf.disable())
+        .authorizeHttpRequests(a -> a
                 .requestMatchers("/login", "/register").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/owner/**").hasRole("OWNER")
                 .requestMatchers("/duty/**" ,"/ghats" , "/ghats/add").hasRole("VOLUNTEER")
-                .requestMatchers("/lost" , "/lost/add").hasRole("USER")
-                .anyRequest().authenticated())
+                .requestMatchers("/lost" , "/lost/add" , "/issues" , "/issues/add").hasRole("USER")
+                .anyRequest().authenticated()).httpBasic(Customizer.withDefaults())
             .formLogin(f -> f.loginPage("/login")
             .usernameParameter("email")
             .passwordParameter("password")
-            .defaultSuccessUrl("/", true)
+            .defaultSuccessUrl("/home-page", true)
             .permitAll())
             .logout(l -> l.logoutSuccessUrl("/login?logout"));
         return http.build();
