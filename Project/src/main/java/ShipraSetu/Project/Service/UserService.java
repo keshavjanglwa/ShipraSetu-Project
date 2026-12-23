@@ -32,4 +32,12 @@ public class UserService {
         }
         userRepository.save(user);
     }
+    public void createAdmin(String name , String email , String password){
+        User user = new User();
+        user.setName(name);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRole(Role.ADMIN);
+        userRepository.save(user);
+    }
 }

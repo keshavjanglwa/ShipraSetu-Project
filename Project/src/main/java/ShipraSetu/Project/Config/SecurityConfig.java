@@ -20,11 +20,11 @@ public class SecurityConfig implements WebMvcConfigurer {
     SecurityFilterChain filter(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
         .authorizeHttpRequests(a -> a
-                .requestMatchers("/login", "/register").permitAll()
+                .requestMatchers("/login", "/register" ,"/admin/register").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/owner/**").hasRole("OWNER")
                 .requestMatchers("/duty/**" ,"/ghats" , "/ghats/add").hasRole("VOLUNTEER")
-                .requestMatchers("/lost" , "/lost/add" , "/issues" , "/issues/add").hasRole("USER")
+                .requestMatchers("/user/**","/lost" , "/lost/add" , "/issues" , "/issues/add").hasRole("USER")
                 .anyRequest().authenticated()).httpBasic(Customizer.withDefaults())
             .formLogin(f -> f.loginPage("/login")
             .usernameParameter("email")

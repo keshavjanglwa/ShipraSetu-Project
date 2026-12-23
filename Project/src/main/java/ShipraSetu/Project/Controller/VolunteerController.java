@@ -11,6 +11,5 @@ public class VolunteerController {
     @GetMapping("/dashboard")
     public String getVolunteerDashboard() { 
         return "You are in the Volunteer Dashboard!";
-    }
-    
+    }  
 }
