@@ -1,34 +1,68 @@
 package ShipraSetu.Project.Controller;
 
+import java.security.Principal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+
+import javax.management.relation.Role;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import ShipraSetu.Project.Entity.Role;
+import org.springframework.web.bind.annotation.RequestParam;
 import ShipraSetu.Project.Entity.User;
+import ShipraSetu.Project.Repository.DutyRepository;
+import ShipraSetu.Project.Repository.UserRepository;
+import ShipraSetu.Project.Service.DutyService;
 import ShipraSetu.Project.Service.UserService;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@RestController
+@Controller
+
 @RequestMapping("/admin")
 public class AdminController {
     @Autowired
     UserService userService;
+    @Autowired
+    DutyService dutyService;
+    @Autowired
+    UserRepository userRepository;
+    @Autowired
+    DutyRepository dutyRepository;
+
+    private User me(Principal p) { 
+        return userRepository.findByEmail(p.getName()).orElseThrow(); 
+    }
+
     @org.springframework.beans.factory.annotation.Value("${app.admin-secret}") 
     private String secret;
 
     @GetMapping("/dashboard")
-    public String getAdminDashboard() {
-        return "You are in the Admin Dashboard!";
+    public String getAdminDashboard(Model model) {
+        List<User> volunteer = userRepository.findByRole("VOLUNTEER");
+        model.addAttribute("volunteers" , volunteer);
+        
+        return "admin";
     }
+
     @PostMapping("/add/volunteer")
-    public ResponseEntity<String> addVolunteer(@RequestHeader("X-Secret-Key") String key , @RequestBody User user){
-        if (!secret.equals(key)) return ResponseEntity.status(403).body("Wrong secret key");
+    public String addVolunteer(@ModelAttribute User user){
         userService.createUser(user.getName() , user.getEmail(),user.getPassword(),"VOLUNTEER"); 
-        return ResponseEntity.ok("Volunteer is create! ");
+        return "admin";
+    }
+
+    @PostMapping("/add/duties")
+    public String addDutyes(@RequestParam Long volunteerId , @RequestParam String location ,
+                            @RequestParam LocalDate date , @RequestParam LocalTime startTime , @RequestParam LocalTime endTime){
+        dutyService.assigneDuty(volunteerId, location, date, startTime, endTime);
+        return "admin";
     }
 }

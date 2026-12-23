@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -29,9 +30,8 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public String register(@RequestParam String name, @RequestParam String email, @RequestParam String password,
-                           @RequestParam String role, RedirectAttributes ra) {
-        userService.createUser(name, email, password, role);
+    public String register(@ModelAttribute User user, RedirectAttributes ra) {
+        userService.createUser(user.getName(), user.getEmail(),user.getPassword(), user.getRole());
         ra.addFlashAttribute("msg", "Registered! Please login.");
         return "redirect:/login";
     }

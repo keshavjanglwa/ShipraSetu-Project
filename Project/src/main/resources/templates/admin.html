@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+<div class="card"><h3>Create volunteer</h3>
+<form th:action="@{/admin/add/volunteer}" method="post">
+  <input name="name" placeholder="Name" required><input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" minlength="6" required><button>Create</button>
+</form></div>
+
+<div class="card"><h3>Assign shift and location</h3>
+<form th:action="@{/admin/add/duties}" method="post">
+  <select name="volunteerId" required>
+  <option th:each="v : ${volunteers}" th:value="${v.id}" th:text="${v.name}"></option></select>
+  <input name="location" placeholder="Duty location" required>
+  <input type="date" name="date" required>
+  <input type="time" name="startTime" required>
+  <input type="time" name="endTime" required>
+  <button>Assign</button>
+</form></div>

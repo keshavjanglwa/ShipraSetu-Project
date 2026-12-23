@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+
+<h2>My shifts</h2>
+<div class="card" th:each="d : ${duties}">
+  <p th:text="|${d.location} · ${d.date} · ${d.startTime}-${d.endTime}|"></p>
+</div>

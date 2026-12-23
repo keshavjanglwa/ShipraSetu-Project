@@ -3,7 +3,6 @@ package ShipraSetu.Project.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import ShipraSetu.Project.Entity.Role;
 import ShipraSetu.Project.Entity.User;
 import ShipraSetu.Project.Repository.UserRepository;
 
@@ -22,13 +21,13 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(password));
         
         if(role.equals("USER")){
-            user.setRole(Role.USER);
+            user.setRole("USER");
         }
         else if (role.equals("VOLUNTEER")){
-            user.setRole(Role.VOLUNTEER);
+            user.setRole("VOLUNTEER");
         
         }else if(role.equals("OWNER")){
-            user.setRole(Role.OWNER);
+            user.setRole("OWNER");
         }
         userRepository.save(user);
     }
@@ -37,7 +36,7 @@ public class UserService {
         user.setName(name);
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
-        user.setRole(Role.ADMIN);
+        user.setRole("ADMIN");
         userRepository.save(user);
     }
 }
