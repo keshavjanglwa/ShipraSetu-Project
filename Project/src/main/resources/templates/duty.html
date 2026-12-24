@@ -12,3 +12,11 @@
     <button th:text="${d.checkIn == null ? 'Check in' : 'Check out'}"></button>
   </form>
 </div> 
+
+<h3>My tasks</h3>
+<div class="card" th:each="t : ${tasks}">
+  <span th:text="${t.title}"></span>
+  <b th:if="${t.done}"> Done</b>
+  <form th:unless="${t.done}" th:action="@{/duty/tasks/{id}(id=${t.id})}" method="post"><button>Mark done</button></form>
+</div>
+</main></body></html>

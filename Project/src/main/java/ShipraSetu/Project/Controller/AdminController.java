@@ -65,4 +65,10 @@ public class AdminController {
         dutyService.assigneDuty(volunteerId, location, date, startTime, endTime);
         return "admin";
     }
+
+    @PostMapping("/tasks")
+    public String addTask( @RequestParam Long volunteerId , @RequestParam String title ){
+        dutyService.createTask(volunteerId, title);
+        return "admin";
+    } 
 }

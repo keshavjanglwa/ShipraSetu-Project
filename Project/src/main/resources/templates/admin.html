@@ -19,3 +19,9 @@
   <input type="time" name="endTime" required>
   <button>Assign</button>
 </form></div>
+
+<div class="card"><h3>Give task</h3>
+<form th:action="@{/admin/tasks}" method="post">
+  <select name="volunteerId" required><option th:each="v : ${volunteers}" th:value="${v.id}" th:text="${v.name}"></option></select>
+  <input name="title" placeholder="Task" required><button>Add</button>
+</form></div>
