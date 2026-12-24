@@ -7,4 +7,8 @@
 <h2>My shifts</h2>
 <div class="card" th:each="d : ${duties}">
   <p th:text="|${d.location} · ${d.date} · ${d.startTime}-${d.endTime}|"></p>
-</div>
+    <p th:text="|In: ${d.checkIn ?: '-'} · Out: ${d.checkOut ?: '-'}|"></p>
+  <form th:if="${d.checkOut == null}" th:action="@{/duty/duty/{id}/check(id=${d.id})}" method="post">
+    <button th:text="${d.checkIn == null ? 'Check in' : 'Check out'}"></button>
+  </form>
+</div> 
