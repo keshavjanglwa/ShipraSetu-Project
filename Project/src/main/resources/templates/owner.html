@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+
+<div class="card"><h2>Add Hotel / Dharamshala</h2>
+<form th:action="@{/owner/stays}" method="post">
+  <input name="name" placeholder="Name" required>
+  <select name="type"><option>Hotel</option><option>Dharamshala</option></select>
+  <input name="address" placeholder="Address" required>
+  <input type="number" name="rooms" placeholder="Rooms" min="1" required>
+  <input type="number" name="capacity" placeholder="People per room" min="1" required>
+  <input type="number" name="price" placeholder="Price (0 = free)" min="0" required>
+  <button>Submit</button>
+</form></div>
+</main></body></html> 
