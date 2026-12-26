@@ -19,7 +19,7 @@ import ShipraSetu.Project.Repository.TaskRepository;
 import ShipraSetu.Project.Repository.UserRepository;
 
 @Controller
-@RequestMapping("/duty")
+@RequestMapping("/volunteer")
 public class VolunteerController {
     @Autowired
     DutyRepository dutyRepository;
@@ -32,12 +32,7 @@ public class VolunteerController {
         return userRepository.findByEmail(p.getName()).orElseThrow(); 
     }
 
-    @GetMapping("/dashboard")
-    public String getVolunteerDashboard() { 
-        return "You are in the Volunteer Dashboard!";
-    }
-
-    @GetMapping("/duties")
+    @GetMapping("/dashborad")
     public String duty(Model model , Principal p){
         model.addAttribute("duties", dutyRepository.findByVolunteer(me(p)));
         model.addAttribute("tasks", taskRepository.findByVolunteer(me(p)));

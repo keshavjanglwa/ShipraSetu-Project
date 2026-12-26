@@ -21,4 +21,5 @@ public class Stay {
     private int rooms;
     private int capacity;
     private int price;
+    private String status;  
 } 

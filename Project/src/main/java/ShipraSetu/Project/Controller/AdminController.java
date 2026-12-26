@@ -1,15 +1,9 @@
 package ShipraSetu.Project.Controller;
-
 import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
-
-import javax.management.relation.Role;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.core.task.TaskRejectedException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +11,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
 import ShipraSetu.Project.Entity.Duty;
 import ShipraSetu.Project.Entity.Task;
 import ShipraSetu.Project.Entity.User;
@@ -26,9 +19,6 @@ import ShipraSetu.Project.Repository.TaskRepository;
 import ShipraSetu.Project.Repository.UserRepository;
 import ShipraSetu.Project.Service.DutyService;
 import ShipraSetu.Project.Service.UserService;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Controller
 @RequestMapping("/admin")
@@ -75,7 +65,7 @@ public class AdminController {
         return "admin";
     }
 
-    @PostMapping("/tasks")
+    @PostMapping("/add/tasks")
     public String addTask( @RequestParam Long volunteerId , @RequestParam String title ){
         dutyService.createTask(volunteerId, title);
         return "admin";

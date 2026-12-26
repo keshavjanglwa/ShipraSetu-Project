@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+
+<div class="card" th:each="s : ${stays}">
+  <b th:text="${s.name}"></b> (<span th:text="${s.type}"></span>)
+  <p th:text="|${s.address} · ${s.capacity} people per room · Rs ${s.price}|"></p>
+
+  <form th:action="@{/user/stays/{id}/book(id=${s.id})}" method="post">
+    <input type="hidden" name="date" th:value="${date}"><button>Book 1 room</button>
+  </form>
+</div> 
+
+<h3>My bookings</h3>
+<div class="card" th:each="b : ${bookings}" th:text="|${b.stay.name} · ${b.date} · ${b.status}|"></div>
+</main></body></html>
+
+</main></body></html>
+ 

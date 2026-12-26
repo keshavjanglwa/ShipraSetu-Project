@@ -1,12 +1,16 @@
 package ShipraSetu.Project.Service;
 
 import java.security.Principal;
+import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
 
+import ShipraSetu.Project.Entity.Booking;
 import ShipraSetu.Project.Entity.Stay;
 import ShipraSetu.Project.Entity.User;
+import ShipraSetu.Project.Repository.BookingRepository;
 import ShipraSetu.Project.Repository.HotelRepository;
 import ShipraSetu.Project.Repository.UserRepository;
 
@@ -17,6 +21,8 @@ public class HotelService {
 
     @Autowired
     UserRepository userRepository;
+    @Autowired 
+    BookingRepository bookingRepository;
     
     private User me(Principal p) { 
         return userRepository.findByEmail(p.getName()).orElseThrow(); 
@@ -32,5 +38,15 @@ public class HotelService {
         stay.setCapacity(capacity);
         stay.setPrice(price);
         hotelRepository.save(stay);  
+    }
+    
+    public void hotelBooking( Long id , LocalDate date , Principal p){
+        Stay s = hotelRepository.findById(id).orElseThrow();
+            Booking b = new Booking();
+            b.setStay(s);
+            b.setUser(me(p));
+            b.setDate(date);
+            b.setStatus("PENDING");
+            bookingRepository.save(b);
     }
 }

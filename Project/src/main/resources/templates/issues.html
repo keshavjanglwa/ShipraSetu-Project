@@ -6,7 +6,7 @@
 <h2>Community issues</h2>
 
 <div class="card" sec:authorize="hasRole('USER')">
-<form th:action="@{/issues/add}" method="post">
+<form th:action="@{/user/add/issues}" method="post">
   <select name="category"><option>Toilet</option><option>Water</option><option>Garbage</option><option>Traffic</option></select>
   <input name="location" placeholder="Location" required>
   <input name="description" placeholder="Describe the problem" maxlength="1000" required>
@@ -19,9 +19,9 @@
   <p th:text="${i.description}"></p>
   <span th:text="|Votes: ${i.votes}|"></span>
 
-  <form sec:authorize="hasRole('USER')" th:action="@{/issues/{id}/vote(id=${i.id})}" method="post"><button>Upvote</button></form>
+  <form sec:authorize="hasRole('USER')" th:action="@{/user/issues/{id}/vote(id=${i.id})}" method="post"><button>Upvote</button></form>
 
-  <form sec:authorize="hasAnyRole('ADMIN','VOLUNTEER')" th:action="@{/issues/{id}/status(id=${i.id})}" method="post">
+  <form sec:authorize="hasAnyRole('ADMIN','VOLUNTEER')" th:action="@{/user/issues/{id}/status(id=${i.id})}" method="post">
     <button name="status" value="IN PROGRESS">In progress</button><button name="status" value="RESOLVED">Resolved</button>
   </form>
 </div> 

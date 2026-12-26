@@ -8,7 +8,7 @@
 <div class="card" th:each="d : ${duties}">
   <p th:text="|${d.location} · ${d.date} · ${d.startTime}-${d.endTime}|"></p>
     <p th:text="|In: ${d.checkIn ?: '-'} · Out: ${d.checkOut ?: '-'}|"></p>
-  <form th:if="${d.checkOut == null}" th:action="@{/duty/duty/{id}/check(id=${d.id})}" method="post">
+  <form th:if="${d.checkOut == null}" th:action="@{/volunteer/duty/{id}/check(id=${d.id})}" method="post">
     <button th:text="${d.checkIn == null ? 'Check in' : 'Check out'}"></button>
   </form>
 </div> 
@@ -17,6 +17,6 @@
 <div class="card" th:each="t : ${tasks}">
   <span th:text="${t.title}"></span>
   <b th:if="${t.done}"> Done</b>
-  <form th:unless="${t.done}" th:action="@{/duty/tasks/{id}(id=${t.id})}" method="post"><button>Mark done</button></form>
+  <form th:unless="${t.done}" th:action="@{/volunteer/tasks/{id}(id=${t.id})}" method="post"><button>Mark done</button></form>
 </div>
 </main></body></html>

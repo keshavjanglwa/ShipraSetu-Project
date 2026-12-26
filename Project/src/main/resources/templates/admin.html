@@ -21,7 +21,7 @@
 </form></div>
 
 <div class="card"><h3>Give task</h3>
-<form th:action="@{/admin/tasks}" method="post">
+<form th:action="@{/admin/add/tasks}" method="post">
   <select name="volunteerId" required><option th:each="v : ${volunteers}" th:value="${v.id}" th:text="${v.name}"></option></select>
   <input name="title" placeholder="Task" required><button>Add</button>
 </form></div>
@@ -29,4 +29,4 @@
 <div class="card" th:each="d : ${duties}" th:text="|${d.volunteer.name} · ${d.location} · ${d.date} ${d.startTime}-${d.endTime} · In: ${d.checkIn != null ? #temporals.format(d.checkIn,'dd-MM-yyyy HH:mm') : '-'} · Out: ${d.checkOut != null ? #temporals.format(d.checkOut,'dd-MM-yyyy HH:mm') : '-'}|"></div>
 <h3>Tasks</h3>
 <div class="card" th:each="t : ${tasks}" th:text="|${t.volunteer.name} · ${t.title} · ${t.done ? 'Done' : 'Pending'}|"></div>
-</main></body></html> 
+</main></body></html>

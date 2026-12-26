@@ -5,7 +5,7 @@
 <p class="msg" th:if="${msg}" th:text="${msg}"></p>
 
 <div class="card"><h2>Add Hotel / Dharamshala</h2>
-<form th:action="@{/owner/stays}" method="post">
+<form th:action="@{/hotel/stays}" method="post">
   <input name="name" placeholder="Name" required>
   <select name="type"><option>Hotel</option><option>Dharamshala</option></select>
   <input name="address" placeholder="Address" required>
