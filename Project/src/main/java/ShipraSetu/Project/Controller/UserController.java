@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -57,16 +58,17 @@ public class UserController {
         return userRepository.findByEmail(p.getName()).orElseThrow(); 
     }
 
-    @GetMapping("/dashboard")
+    @GetMapping("/stays")
     public String getUserDashboard(@RequestParam(required = false) LocalDate date ,Model model , Principal p) {  
-            List<Stay> stays = hotelRepository.findAll();
+        List<Stay> stays = hotelRepository.findAll();
         List<Booking> bookings = bookingRepository.findByUser(me(p));
+        if (date == null) date = LocalDate.now();
         model.addAttribute("stays", stays);
         model.addAttribute("bookings", bookings);
         return "stays";
     }
 
-    @GetMapping("/home-page")
+    @GetMapping("/dashboard")
     public String homePage(){
         return "home";
     }
@@ -80,21 +82,13 @@ public class UserController {
     @PostMapping("/add/issues")
     public String addIssues(@RequestParam String category , @RequestParam String location , @RequestParam String description , RedirectAttributes msg , Principal p){
         issuesService.createIssues(category, location, description, p);
-        return "redirect:/issues";
+        return "redirect:/user/issues";
     }
 
     @PostMapping("/issues/{id}/vote")
     public String addVoteOnIssue(@PathVariable Long id , Principal p){
         issuesService.addVote(id, p);
-        return"redirect:/issues";
-    }
-
-    @PostMapping("/issues/{id}/status")
-    public String issueStatus(@PathVariable Long id, @RequestParam String status) {
-        Issue issue= issuesRepository.findById(id).orElseThrow();
-        issue.setStatus(status);
-        issuesRepository.save(issue);
-        return "redirect:/issues";
+        return"redirect:/user/issues";
     }
 
     @GetMapping("/lost")
@@ -102,10 +96,11 @@ public class UserController {
         model.addAttribute("items", lostRepository.findAll());
         return "lost";
     } 
-    @PostMapping("/lost/add")
-    public String addLostItem(LostItem lostItem) {
+
+    @PostMapping("/add/lost")
+    public String addLostItem(@ModelAttribute LostItem lostItem) {
         lostItemService.addLostItem(lostItem);
-        return "redirect:/lost";
+        return "redirect:/user/lost";
     } 
 
     @GetMapping("/ghats")
@@ -119,33 +114,16 @@ public class UserController {
 
         return "ghats";
     }
-
-    @PostMapping("/ghats")
-    public String addGhat(@RequestParam("name") String name, @RequestParam("level") String level) {
-        ghatService.addGhat(name,level);
-        return "redirect:/ghats";
-    }
     
-    @PostMapping("/ghats/{id}/level")
-    public String updateGhatLevel(@PathVariable Long id , @RequestParam("level") String level) {
-        Ghat ghat = ghatRepository.findById(id).orElse(null);
-        if (ghat != null) {
-            ghat.setLevel(level);
-            ghatRepository.save(ghat);
-        }
-        return "redirect:/ghats";
-    }
-
     @PostMapping("/stays/{id}/book")
-    public String bookHotel(@PathVariable Long id , @RequestParam LocalDate date, Principal p , RedirectAttributes ra){
-        Stay s = hotelRepository.findById(id).orElseThrow();
-
+    public String bookHotel(@RequestParam(required = false) LocalDate date ,@PathVariable Long id , Principal p ,RedirectAttributes ra){
+        if (date == null) date = LocalDate.now();
         if (date.isBefore(LocalDate.now())) {
             ra.addFlashAttribute("msg", "Booking not possible: invalid date");
         } else {
             hotelService.hotelBooking(id, date, p);
             ra.addFlashAttribute("msg", "Booking sent to owner");
         }
-        return "redirect:/owner/dashboard";
+        return "redirect:/user/stays";
     }
 }

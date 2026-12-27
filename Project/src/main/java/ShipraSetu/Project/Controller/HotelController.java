@@ -38,7 +38,11 @@ public class HotelController {
     private User me(Principal p) { 
         return userRepository.findByEmail(p.getName()).orElseThrow(); 
     }
-
+    
+    @GetMapping("/hotel/add")
+    public String addHotel(){
+        return "hotel";
+    }
     @GetMapping("/dashboard")
     public String getHotelDashboard(@RequestParam(required = false) LocalDate date ,Model model , Principal p) {
         if (date == null) date = LocalDate.now();
@@ -54,4 +58,4 @@ public class HotelController {
         hotelService.createStay(name, type, address, rooms, capacity, price, p);
         return "redirect:/hotel/dashboard";
     }
-} 
+}

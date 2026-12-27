@@ -24,6 +24,10 @@ public class AuthController {
     public String getLogin() {
         return "login";
     }
+    @GetMapping("/home-page")
+    public String homePage(){
+        return "home";
+    }
     @GetMapping("/register")
     public String getRegister() {
         return "register";

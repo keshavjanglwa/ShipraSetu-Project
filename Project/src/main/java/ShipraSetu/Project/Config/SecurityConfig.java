@@ -23,7 +23,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                 .requestMatchers("/login", "/register" ,"/admin/register").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/hotel/**").hasRole("OWNER")
-                .requestMatchers("/volunteer").hasRole("VOLUNTEER")
+                .requestMatchers("/volunteer").hasAnyRole("VOLUNTEER" , "ADMIN")
                 .requestMatchers("/user/**").hasRole("USER")
                 .anyRequest().authenticated()).httpBasic(Customizer.withDefaults())
             .formLogin(f -> f.loginPage("/login")
