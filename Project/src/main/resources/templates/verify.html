@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<main>
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+<h2>Verify stays</h2>
+<div class="card" th:each="s : ${stays}">
+  <p th:text="|${s.name} (${s.type}) · ${s.address} · ${s.rooms} rooms · Owner: ${s.owner.name} · ${s.status}|"></p>
+  <form th:if="${s.status == 'PENDING'}" th:action="@{/volunteer/verify/{id}(id=${s.id})}" method="post">
+    <button name="accept" value="true">Accept</button><button name="accept" value="false">Reject</button>
+  </form>
+  <form sec:authorize="hasRole('ADMIN')" th:if="${s.status == 'ACCEPTED'}" th:action="@{/admin/stays/{id}/delete(id=${s.id})}" method="post">
+    <button onclick="return confirm('Cancel verification and delete?')">Cancel verification</button>
+  </form>
+</div>
+</main></body></html>
+ 

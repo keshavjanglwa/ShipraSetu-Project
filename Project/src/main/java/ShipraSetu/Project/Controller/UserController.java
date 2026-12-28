@@ -1,5 +1,4 @@
 package ShipraSetu.Project.Controller;
-
 import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
@@ -14,8 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ShipraSetu.Project.Entity.Booking;
-import ShipraSetu.Project.Entity.Ghat;
-import ShipraSetu.Project.Entity.Issue;
 import ShipraSetu.Project.Entity.LostItem;
 import ShipraSetu.Project.Entity.Stay;
 import ShipraSetu.Project.Entity.User;
@@ -60,7 +57,7 @@ public class UserController {
 
     @GetMapping("/stays")
     public String getUserDashboard(@RequestParam(required = false) LocalDate date ,Model model , Principal p) {  
-        List<Stay> stays = hotelRepository.findAll();
+        List<Stay> stays = hotelRepository.findByStatus("ACCEPTED");
         List<Booking> bookings = bookingRepository.findByUser(me(p));
         if (date == null) date = LocalDate.now();
         model.addAttribute("stays", stays);
@@ -126,4 +123,4 @@ public class UserController {
         }
         return "redirect:/user/stays";
     }
-}
+}   

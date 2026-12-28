@@ -14,5 +14,14 @@
   <input type="number" name="price" placeholder="Price (0 = free)" min="0" required>
   <button>Submit</button>
 </form></div>
+
+<h3>Booking requests</h3>
+<div class="card" th:each="b : ${bookings}">
+  <span th:text="|${b.user.name} · ${b.stay.name} · ${b.date} · ${b.status}|"></span>
+  <form th:if="${b.status == 'PENDING'}" th:action="@{/hotel/bookings/{id}(id=${b.id})}" method="post">
+    <button name="approve" value="true">Approve</button><button name="approve" value="false">Reject</button>
+  </form>
+</div>
+
 </main></body></html> 
    

@@ -37,6 +37,7 @@ public class HotelService {
         stay.setRooms(rooms);
         stay.setCapacity(capacity);
         stay.setPrice(price);
+        stay.setStatus("PENDING");
         hotelRepository.save(stay);  
     }
     

@@ -3,7 +3,6 @@ package ShipraSetu.Project.Controller;
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -18,10 +17,13 @@ import ShipraSetu.Project.Entity.Duty;
 import ShipraSetu.Project.Entity.Ghat;
 import ShipraSetu.Project.Entity.Issue;
 import ShipraSetu.Project.Entity.LostItem;
+import ShipraSetu.Project.Entity.Stay;
 import ShipraSetu.Project.Entity.Task;
 import ShipraSetu.Project.Entity.User;
+import ShipraSetu.Project.Repository.BookingRepository;
 import ShipraSetu.Project.Repository.DutyRepository;
 import ShipraSetu.Project.Repository.GhatRepository;
+import ShipraSetu.Project.Repository.HotelRepository;
 import ShipraSetu.Project.Repository.IssuesRepository;
 import ShipraSetu.Project.Repository.LostRepository;
 import ShipraSetu.Project.Repository.TaskRepository;
@@ -45,6 +47,10 @@ public class VolunteerController {
     GhatService ghatService;
     @Autowired
     LostRepository lostRepository;
+    @Autowired
+    HotelRepository hotelRepository;
+    @Autowired 
+    BookingRepository bookingRepository;
 
     private User me(Principal p) { 
         return userRepository.findByEmail(p.getName()).orElseThrow(); 
@@ -129,4 +135,20 @@ public class VolunteerController {
         issuesRepository.save(issue);
         return "redirect:/volunteer/issues";
     } 
-} 
+
+    @GetMapping("/verify")
+    public String verify(Model model) {
+        model.addAttribute("stays", hotelRepository.findAll());
+        return "verify";
+    }
+
+    @PostMapping("/verify/{id}")
+    public String verify(@PathVariable Long id, @RequestParam boolean accept) {
+        Stay s = hotelRepository.findById(id).orElseThrow();
+        if (s.getStatus().equals("PENDING")) {
+            s.setStatus(accept ? "ACCEPTED" : "REJECTED");
+            hotelRepository.save(s);
+        }
+        return "redirect:/volunteer/verify";
+    }
+}

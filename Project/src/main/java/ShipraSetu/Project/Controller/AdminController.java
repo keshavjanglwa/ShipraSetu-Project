@@ -8,13 +8,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import ShipraSetu.Project.Entity.Duty;
+import ShipraSetu.Project.Entity.Stay;
 import ShipraSetu.Project.Entity.Task;
 import ShipraSetu.Project.Entity.User;
+import ShipraSetu.Project.Repository.BookingRepository;
 import ShipraSetu.Project.Repository.DutyRepository;
+import ShipraSetu.Project.Repository.HotelRepository;
 import ShipraSetu.Project.Repository.TaskRepository;
 import ShipraSetu.Project.Repository.UserRepository;
 import ShipraSetu.Project.Service.DutyService;
@@ -33,6 +37,10 @@ public class AdminController {
     DutyRepository dutyRepository;
     @Autowired
     TaskRepository taskRepository;
+    @Autowired
+    HotelRepository hotelRepository;
+    @Autowired 
+    BookingRepository bookingRepository;
 
     private User me(Principal p) { 
         return userRepository.findByEmail(p.getName()).orElseThrow(); 
@@ -70,4 +78,19 @@ public class AdminController {
         dutyService.createTask(volunteerId, title);
         return "admin";
     } 
+
+    @GetMapping("/verify")
+    public String verify(Model model) {
+        model.addAttribute("stays", hotelRepository.findAll());
+        return "verify";
+    }
+
+
+    @PostMapping("/stays/{id}/delete")
+    public String delete(@PathVariable Long id) {
+        Stay s = hotelRepository.findById(id).orElseThrow();
+        bookingRepository.deleteAll(bookingRepository.findByStay(s));
+        hotelRepository.delete(s);
+        return "redirect:admin/verify";
+    }
 }
