@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ShipraSetu.Project.Entity.Duty;
 import ShipraSetu.Project.Entity.Stay;
 import ShipraSetu.Project.Entity.Task;
@@ -61,22 +62,25 @@ public class AdminController {
     }
 
     @PostMapping("/add/volunteer")
-    public String addVolunteer(@ModelAttribute User user){
+    public String addVolunteer(@ModelAttribute User user, RedirectAttributes ra){
         userService.createUser(user.getName() , user.getEmail(),user.getPassword(),"VOLUNTEER"); 
-        return "admin";
+        ra.addFlashAttribute("msg", "Volunteer added successfully");
+        return "redirect:/admin/dashboard";
     }
 
     @PostMapping("/add/duties")
     public String addDutyes(@RequestParam Long volunteerId , @RequestParam String location ,
-                            @RequestParam LocalDate date , @RequestParam LocalTime startTime , @RequestParam LocalTime endTime){
+                            @RequestParam LocalDate date , @RequestParam LocalTime startTime , @RequestParam LocalTime endTime, RedirectAttributes ra){
         dutyService.assigneDuty(volunteerId, location, date, startTime, endTime);
-        return "admin";
+        ra.addFlashAttribute("msg", "Duty assigned successfully");
+        return "redirect:/admin/dashboard";
     }
 
     @PostMapping("/add/tasks")
-    public String addTask( @RequestParam Long volunteerId , @RequestParam String title ){
+    public String addTask( @RequestParam Long volunteerId , @RequestParam String title, RedirectAttributes ra){
         dutyService.createTask(volunteerId, title);
-        return "admin";
+        ra.addFlashAttribute("msg", "Task assigned successfully");
+        return "redirect:/admin/dashboard";
     } 
 
     @GetMapping("/verify")
@@ -87,10 +91,11 @@ public class AdminController {
 
 
     @PostMapping("/stays/{id}/delete")
-    public String delete(@PathVariable Long id) {
+    public String delete(@PathVariable Long id, RedirectAttributes ra) {
         Stay s = hotelRepository.findById(id).orElseThrow();
         bookingRepository.deleteAll(bookingRepository.findByStay(s));
         hotelRepository.delete(s);
-        return "redirect:admin/verify";
+        ra.addFlashAttribute("msg", "Stay and its bookings deleted");
+        return "redirect:/admin/verify";
     }
 }

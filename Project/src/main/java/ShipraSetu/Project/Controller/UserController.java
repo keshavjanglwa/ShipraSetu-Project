@@ -77,14 +77,16 @@ public class UserController {
     }
 
     @PostMapping("/add/issues")
-    public String addIssues(@RequestParam String category , @RequestParam String location , @RequestParam String description , RedirectAttributes msg , Principal p){
+    public String addIssues(@RequestParam String category , @RequestParam String location , @RequestParam String description , RedirectAttributes ra , Principal p){
         issuesService.createIssues(category, location, description, p);
+        ra.addFlashAttribute("msg", "Issue reported successfully");
         return "redirect:/user/issues";
     }
 
     @PostMapping("/issues/{id}/vote")
-    public String addVoteOnIssue(@PathVariable Long id , Principal p){
+    public String addVoteOnIssue(@PathVariable Long id , Principal p, RedirectAttributes ra){
         issuesService.addVote(id, p);
+        ra.addFlashAttribute("msg", "Your vote has been recorded");
         return"redirect:/user/issues";
     }
 
@@ -95,8 +97,9 @@ public class UserController {
     } 
 
     @PostMapping("/add/lost")
-    public String addLostItem(@ModelAttribute LostItem lostItem) {
+    public String addLostItem(@ModelAttribute LostItem lostItem, RedirectAttributes ra) {
         lostItemService.addLostItem(lostItem);
+        ra.addFlashAttribute("msg", "Lost and found report submitted");
         return "redirect:/user/lost";
     } 
 

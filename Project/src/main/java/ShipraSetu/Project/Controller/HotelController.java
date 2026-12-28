@@ -58,8 +58,9 @@ public class HotelController {
     }
 
     @PostMapping("/stays")
-    public String addStay(@RequestParam String name , @RequestParam String type, @RequestParam String address , @RequestParam int rooms , @RequestParam int capacity , @RequestParam int price , Principal p ){
+    public String addStay(@RequestParam String name , @RequestParam String type, @RequestParam String address , @RequestParam int rooms , @RequestParam int capacity , @RequestParam int price , Principal p, RedirectAttributes ra){
         hotelService.createStay(name, type, address, rooms, capacity, price, p);
+        ra.addFlashAttribute("msg", "Stay submitted for verification");
         return "redirect:/hotel/dashboard";
     }
 
@@ -72,6 +73,7 @@ public class HotelController {
         else {
             booking.setStatus(approve ? "APPROVED" : "REJECTED");
             bookingRepository.save(booking);
+            ra.addFlashAttribute("msg", approve ? "Booking approved" : "Booking rejected");
         }
         return "redirect:/hotel/dashboard";
     }

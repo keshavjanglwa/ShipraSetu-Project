@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ShipraSetu.Project.Entity.Duty;
 import ShipraSetu.Project.Entity.Ghat;
 import ShipraSetu.Project.Entity.Issue;
@@ -64,20 +65,28 @@ public class VolunteerController {
     }
     
     @PostMapping("/duty/{id}/check")
-    public String check(@PathVariable Long id, Principal p) {
+    public String check(@PathVariable Long id, Principal p, RedirectAttributes ra) {
         Duty duty = dutyRepository.findById(id).orElseThrow();
         if (!duty.getVolunteer().getId().equals(me(p).getId())) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        if (duty.getCheckIn() == null) duty.setCheckIn(LocalDateTime.now());
-        else if (duty.getCheckOut() == null) duty.setCheckOut(LocalDateTime.now());
+        if (duty.getCheckIn() == null) {
+            duty.setCheckIn(LocalDateTime.now());
+            ra.addFlashAttribute("msg", "Checked in successfully");
+        } else if (duty.getCheckOut() == null) {
+            duty.setCheckOut(LocalDateTime.now());
+            ra.addFlashAttribute("msg", "Checked out successfully");
+        } else {
+            ra.addFlashAttribute("msg", "This shift is already completed");
+        }
         dutyRepository.save(duty);
         return "redirect:/volunteer/dashboard";
     }
  
     @PostMapping("/tasks/{id}")
-    public String taskDone(@PathVariable Long id , Principal p){
+    public String taskDone(@PathVariable Long id , Principal p, RedirectAttributes ra){
         Task task = taskRepository.findById(id).orElseThrow();
         task.setDone(true);
         taskRepository.save(task);
+        ra.addFlashAttribute("msg", "Task marked as done");
         return "redirect:/volunteer/dashboard";
     }
 
@@ -93,17 +102,21 @@ public class VolunteerController {
     }
 
     @PostMapping("/ghats")
-    public String addGhat(@RequestParam("name") String name, @RequestParam("level") String level) {
+    public String addGhat(@RequestParam("name") String name, @RequestParam("level") String level, RedirectAttributes ra) {
         ghatService.addGhat(name,level);
+        ra.addFlashAttribute("msg", "Ghat added successfully");
         return "redirect:/volunteer/ghats";
     }
 
     @PostMapping("/ghats/{id}/level")
-    public String updateGhatLevel(@PathVariable Long id , @RequestParam("level") String level) {
+    public String updateGhatLevel(@PathVariable Long id , @RequestParam("level") String level, RedirectAttributes ra) {
         Ghat ghat = ghatRepository.findById(id).orElse(null);
         if (ghat != null) {
             ghat.setLevel(level);
             ghatRepository.save(ghat);
+            ra.addFlashAttribute("msg", "Crowd level updated");
+        } else {
+            ra.addFlashAttribute("msg", "Ghat not found");
         }
         return "redirect:/volunteer/ghats";
     }
@@ -115,10 +128,11 @@ public class VolunteerController {
     }
 
     @PostMapping("/lost/{id}/status")
-    public String lostStatus(@PathVariable Long id, @RequestParam String status) {
+    public String lostStatus(@PathVariable Long id, @RequestParam String status, RedirectAttributes ra) {
         LostItem item = lostRepository.findById(id).orElseThrow();
         item.setStatus(status);
         lostRepository.save(item);
+        ra.addFlashAttribute("msg", "Item status updated");
         return "redirect:/volunteer/lost";
     }
 
@@ -129,10 +143,11 @@ public class VolunteerController {
     }
 
     @PostMapping("/issues/{id}/status")
-    public String issueStatus(@PathVariable Long id, @RequestParam String status) {
+    public String issueStatus(@PathVariable Long id, @RequestParam String status, RedirectAttributes ra) {
         Issue issue= issuesRepository.findById(id).orElseThrow();
         issue.setStatus(status);
         issuesRepository.save(issue);
+        ra.addFlashAttribute("msg", "Issue status updated");
         return "redirect:/volunteer/issues";
     } 
 
@@ -143,11 +158,14 @@ public class VolunteerController {
     }
 
     @PostMapping("/verify/{id}")
-    public String verify(@PathVariable Long id, @RequestParam boolean accept) {
+    public String verify(@PathVariable Long id, @RequestParam boolean accept, RedirectAttributes ra) {
         Stay s = hotelRepository.findById(id).orElseThrow();
         if (s.getStatus().equals("PENDING")) {
             s.setStatus(accept ? "ACCEPTED" : "REJECTED");
             hotelRepository.save(s);
+            ra.addFlashAttribute("msg", accept ? "Stay accepted" : "Stay rejected");
+        } else {
+            ra.addFlashAttribute("msg", "This stay has already been reviewed");
         }
         return "redirect:/volunteer/verify";
     }
