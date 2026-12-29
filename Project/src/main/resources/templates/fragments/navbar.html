@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipraSetu</title>
+</head>
+<body>
+<nav th:fragment="navbar" class="ss-nav" aria-label="Main">
+  <a class="ss-brand" th:href="@{/home-page}">ShipraSetu</a>
+  <div class="ss-links">
+    <span sec:authorize="isAuthenticated()"><a th:href="@{/home-page}">Home</a></span>
+
+    <span sec:authorize="hasRole('USER')">
+      <a th:href="@{/user/stays}">Stays</a>
+      <a th:href="@{/user/ghats}">Ghats</a>
+      <a th:href="@{/user/issues}">Issues</a>
+      <a th:href="@{/user/lost}">Lost &amp; Found</a>
+    </span>
+
+    <span sec:authorize="hasRole('VOLUNTEER')">
+      <a th:href="@{/volunteer/dashboard}">My duties</a>
+      <a th:href="@{/volunteer/verify}">Verify stays</a>
+    </span>
+
+    <span sec:authorize="hasRole('ADMIN')">
+      <a th:href="@{/admin/dashboard}">Admin panel</a>
+      <a th:href="@{/admin/verify}">Verify stays</a>
+    </span>
+
+    <span sec:authorize="hasAnyRole('VOLUNTEER','ADMIN')">
+      <a th:href="@{/volunteer/ghats}">Ghats</a>
+      <a th:href="@{/volunteer/issues}">Issues</a>
+      <a th:href="@{/volunteer/lost}">Lost &amp; Found</a>
+    </span>
+
+    <span sec:authorize="hasRole('OWNER')">
+      <a th:href="@{/hotel/dashboard}">My hotel</a>
+    </span>
+
+    <span sec:authorize="isAnonymous()">
+      <a th:href="@{/login}">Login</a>
+      <a th:href="@{/register}">Register</a>
+    </span>
+  </div>
+
+  <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+</body>
+</html>
