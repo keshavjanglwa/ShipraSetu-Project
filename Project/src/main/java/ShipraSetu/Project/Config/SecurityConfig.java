@@ -18,12 +18,12 @@ public class SecurityConfig implements WebMvcConfigurer {
  
     @Bean
     SecurityFilterChain filter(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable())
+        http.csrf(csrf -> csrf.ignoringRequestMatchers("/admin/register"))
         .authorizeHttpRequests(a -> a
                 .requestMatchers("/login", "/register" ,"/admin/register").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/hotel/**").hasRole("OWNER")
-                .requestMatchers("/volunteer").hasAnyRole("VOLUNTEER" , "ADMIN")
+                .requestMatchers("/volunteer/**").hasAnyRole("VOLUNTEER" , "ADMIN")
                 .requestMatchers("/user/**").hasRole("USER")
                 .anyRequest().authenticated()).httpBasic(Customizer.withDefaults())
             .formLogin(f -> f.loginPage("/login")

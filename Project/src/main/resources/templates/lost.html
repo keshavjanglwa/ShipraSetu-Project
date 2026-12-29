@@ -6,13 +6,13 @@
 
 <h2>Lost &amp; Found</h2>
 <div class="card" sec:authorize="hasRole('USER')">
-<form th:action="@{/user/add/lost}" method="post" enctype="multipart/form-data">
+<form th:action="@{/user/add/lost}" method="post">
   <select name="type"><option>Person</option><option>Item</option></select>
   <input name="title" placeholder="Name of person / item" required>
   <input type="number" name="age" placeholder="Age (person)" min="0">
   <input name="location" placeholder="Last seen location" required>
   <input name="contact" placeholder="Contact number" required>
-  <textarea name="description" placeholder="Description" maxlength="1000" required></textarea>
+  <textarea name="description" placeholder="Description" maxlength="100" required></textarea>
   <!-- <input type="file" name="image" accept=".jpg,.jpeg,.png"> -->
   <button>Report</button>
 </form></div>

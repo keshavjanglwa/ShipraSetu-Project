@@ -9,7 +9,7 @@
   <p th:text="|${s.address} · ${s.capacity} people per room · Rs ${s.price}|"></p>
 
   <form th:action="@{/user/stays/{id}/book(id=${s.id})}" method="post">
-    <input type="hidden" name="date" th:value="${date}"><button>Book 1 room</button>
+    <input type="date" name="date" th:value="${date}" th:min="${today}" required><button>Book 1 room</button>
   </form>
 </div> 
 

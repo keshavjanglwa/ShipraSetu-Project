@@ -4,5 +4,6 @@
 <main>
 <p class="msg" th:if="${msg}" th:text="${msg}"></p>
 <h2>Welcome to ShipraSetu</h2>
+<form th:action="@{/logout}" method="post"><button>Logout</button></form>
 <p>Your helper for Simhastha, Ujjain.</p>
 </main></body></html>

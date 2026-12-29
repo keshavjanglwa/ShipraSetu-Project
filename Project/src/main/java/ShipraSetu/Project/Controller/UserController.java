@@ -62,6 +62,8 @@ public class UserController {
         if (date == null) date = LocalDate.now();
         model.addAttribute("stays", stays);
         model.addAttribute("bookings", bookings);
+        model.addAttribute("date", date);
+        model.addAttribute("today", LocalDate.now());
         return "stays";
     }
 
@@ -97,8 +99,8 @@ public class UserController {
     } 
 
     @PostMapping("/add/lost")
-    public String addLostItem(@ModelAttribute LostItem lostItem, RedirectAttributes ra) {
-        lostItemService.addLostItem(lostItem);
+    public String addLostItem(@ModelAttribute LostItem lostItem, Principal p, RedirectAttributes ra) {
+        lostItemService.addLostItem(lostItem, me(p));
         ra.addFlashAttribute("msg", "Lost and found report submitted");
         return "redirect:/user/lost";
     } 

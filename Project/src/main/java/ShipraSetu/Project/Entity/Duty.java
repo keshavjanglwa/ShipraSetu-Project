@@ -21,7 +21,6 @@ public class Duty {
     private User volunteer;
     
     private LocalDate date;
-    private LocalTime time;
     private String location;
     private LocalTime startTime , endTime;
     private LocalDateTime checkIn, checkOut;

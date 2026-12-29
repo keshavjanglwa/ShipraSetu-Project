@@ -23,7 +23,7 @@ public class LostItem {
     private String description;
 
     private String title;
-    private int age;
+    private Integer age;
     private String location;
     private String contact;
     private String type;

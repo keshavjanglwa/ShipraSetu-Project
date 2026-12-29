@@ -1,5 +1,4 @@
 package ShipraSetu.Project.Controller;
-
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -84,6 +83,7 @@ public class VolunteerController {
     @PostMapping("/tasks/{id}")
     public String taskDone(@PathVariable Long id , Principal p, RedirectAttributes ra){
         Task task = taskRepository.findById(id).orElseThrow();
+        if (!task.getVolunteer().getId().equals(me(p).getId())) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         task.setDone(true);
         taskRepository.save(task);
         ra.addFlashAttribute("msg", "Task marked as done");

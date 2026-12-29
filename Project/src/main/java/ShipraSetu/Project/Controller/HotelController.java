@@ -1,10 +1,7 @@
 package ShipraSetu.Project.Controller;
-
-import java.net.http.HttpClient.Redirect;
 import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -16,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
 import ShipraSetu.Project.Entity.Booking;
 import ShipraSetu.Project.Entity.Stay;
 import ShipraSetu.Project.Entity.User;
